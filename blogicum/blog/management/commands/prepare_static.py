@@ -6,6 +6,7 @@ from django.core.management.base import BaseCommand
 
 class Command(BaseCommand):
     help = 'Копирует ресурсы оформления в локальную папку статики.'
+    requires_system_checks = []
 
     def handle(self, *args, **options):
         source = settings.BASE_DIR.parent / 'resources'

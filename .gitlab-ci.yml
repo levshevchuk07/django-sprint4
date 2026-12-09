@@ -1,0 +1,15 @@
+image: python:3.12
+
+stages:
+  - test
+
+project_checks:
+  stage: test
+  before_script:
+    - python -m pip install -r requirements.txt
+    - python blogicum/manage.py prepare_static
+  script:
+    - python blogicum/manage.py check
+    - python blogicum/manage.py makemigrations --check --dry-run
+    - python -m flake8 blogicum
+    - python -m pytest tests blogicum/blog/tests

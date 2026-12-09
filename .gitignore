@@ -150,3 +150,9 @@ media/
 
 sent_emails/
 
+# Локальные ресурсы и исходная HTML-заготовка.
+static/
+static-dev/
+static_dev/
+html/
+
